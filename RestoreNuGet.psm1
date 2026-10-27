@@ -7,11 +7,6 @@ Import-Module "$ScriptDir\Configuration.psm1"
 
 # -------------------------------------------------------------------------------------------------------------------------------------
 
-# Tools
-[string] $NugetToolPath = "$ScriptDir\bin\nuget.exe"
-
-# -------------------------------------------------------------------------------------------------------------------------------------
-
 function RestoreNuGet
 {
 	Param
@@ -23,7 +18,7 @@ function RestoreNuGet
 	Try
 	{
 		Write-Host -Foreground "Green" "Restoring NuGet packages..."
-		EnvRunExec ( "$NugetToolPath", "restore", "$SolutionPath" )
+		EnvRunExec ( "$MsbuildPath", "-t:restore", "$SolutionPath" )
 		New-Item "$global:NugetCachePath" -ItemType Directory -ErrorAction Ignore
 		echo $null >> "$global:NugetCachePath\.nuget_package_cache"
 	}
