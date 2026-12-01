@@ -5,5 +5,6 @@
 	<Import Project="Directory.Build.Cs.targets" Condition="'$(MSBuildProjectExtension)' == '.csproj'" />
 	<Import Project="Directory.Build.Cpp.targets" Condition="'$(MSBuildProjectExtension)' == '.vcxproj'" />
 	<Import Project="NuGet.msbuild" />
+	<Import Project="CopilotInstructions.targets" />
 
 </Project>

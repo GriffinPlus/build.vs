@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+	<!--
+		Syncs the shared Copilot instruction files (*.instructions.md) and the shared .editorconfig from build.vs into
+		the consumer repository on every local build.
+
+		Optional input properties (set before the import, e.g. in Directory.Build.props):
+			BuildVs_RepoRoot   Consumer repository root with trailing slash. Defaults to the parent directory of
+							   this submodule.
+	-->
+
+	<PropertyGroup>
+		<BuildVs_RepoRoot Condition="'$(BuildVs_RepoRoot)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\'))</BuildVs_RepoRoot>
+		<BuildVs_RepoRoot Condition="!HasTrailingSlash('$(BuildVs_RepoRoot)')">$(BuildVs_RepoRoot)\</BuildVs_RepoRoot>
+		<_BuildVsCopilotSourceDir>$(MSBuildThisFileDirectory).github\instructions\</_BuildVsCopilotSourceDir>
+		<_BuildVsCopilotBaseSource>$(_BuildVsCopilotSourceDir)base.instructions.md</_BuildVsCopilotBaseSource>
+		<_BuildVsCopilotDestDir>$(BuildVs_RepoRoot).github\instructions\</_BuildVsCopilotDestDir>
+	</PropertyGroup>
+
+	<!--
+		The copies are owned by build.vs and are always overwritten when they differ from the source (size or
+		timestamp), including local edits. Repo-specific rules belong in repo.instructions.md, which this target never
+		touches. The copies are meant to be committed, so Copilot also sees them without a build. Disabled when the
+		CI environment variable is 'true'.
+	-->
+	<Target Name="SyncCopilotInstructions"
+			BeforeTargets="BeforeBuild"
+			Condition="'$(CI)' != 'true' and Exists('$(_BuildVsCopilotBaseSource)')">
+		<ItemGroup>
+			<_BuildVsCopilotFile Include="$(_BuildVsCopilotSourceDir)*.instructions.md" />
+		</ItemGroup>
+		<MakeDir Directories="$(_BuildVsCopilotDestDir)" />
+		<!-- The shared .editorconfig goes to the repo root; repo-specific additions live in a nested .editorconfig. -->
+		<Copy SourceFiles="$(MSBuildThisFileDirectory).editorconfig"
+			  DestinationFolder="$(BuildVs_RepoRoot)"
+			  SkipUnchangedFiles="true"
+			  Retries="5"
+			  RetryDelayMilliseconds="200"
+			  ContinueOnError="WarnAndContinue" />
+		<!--
+			Projects build in parallel and all run this target, so two nodes may write the same file at once.
+			Retries absorb transient sharing violations; a failed sync must never break the build because the
+			copy only feeds Copilot, not the compilation.
+		-->
+		<Copy SourceFiles="@(_BuildVsCopilotFile)"
+			  DestinationFolder="$(_BuildVsCopilotDestDir)"
+			  SkipUnchangedFiles="true"
+			  Retries="5"
+			  RetryDelayMilliseconds="200"
+			  ContinueOnError="WarnAndContinue" />
+	</Target>
+
+	<!-- build.vs is checked out at a broken or incomplete state: warn instead of silently using a stale baseline. -->
+	<Target Name="_WarnMissingCopilotInstructions"
+			BeforeTargets="BeforeBuild"
+			Condition="'$(CI)' != 'true' and !Exists('$(_BuildVsCopilotBaseSource)')">
+		<Warning Code="BUILDVS001"
+				 Text="Shared Copilot instructions not found at '$(_BuildVsCopilotBaseSource)'. Run 'git submodule update --init --recursive' to restore build.vs." />
+	</Target>
+
+</Project>
