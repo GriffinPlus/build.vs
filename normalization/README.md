@@ -44,7 +44,7 @@ How the rules are enforced:
 
 ## Prerequisites
 
-- **build.vs at commit `52f30e0` or later.** It contains the shared `.editorconfig` / `.gitattributes`
+- **build.vs at commit `e2423d70` or later.** It contains the shared `.editorconfig` / `.gitattributes`
   rules, PreBuildWizard v3.2.1 and the fixed output file list.
   > [!CAUTION]
   > PreBuildWizard before v3.2.1 rewrites every `.csproj` and `CommonAssemblyInfo` **with a BOM** on each run of
