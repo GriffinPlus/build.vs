@@ -6,5 +6,7 @@
 	<Import Project="Directory.Build.Cpp.targets" Condition="'$(MSBuildProjectExtension)' == '.vcxproj'" />
 	<Import Project="NuGet.msbuild" />
 	<Import Project="CopilotInstructions.targets" />
+	<!-- Roslyn CodeLens analyzes C# code only; a solution with C# projects gets the server through them. -->
+	<Import Project="mcp\McpServers.targets" Condition="'$(MSBuildProjectExtension)' == '.csproj'" />
 
 </Project>

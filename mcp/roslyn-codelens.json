@@ -1,0 +1,31 @@
+{
+  "$comment": "Pinned Roslyn CodeLens MCP server and the tools cleared for agents. Evaluation: lib.SAF tools/RoslynCodeLensEvaluation/EVALUATION.md. Setup: README.md next to this file.",
+  "package": "RoslynCodeLens.Mcp",
+  "version": "2.20.0",
+  "cleared": [
+    "analyze_method",
+    "find_attribute_usages",
+    "find_callers",
+    "find_catch_blocks",
+    "find_event_subscribers",
+    "find_implementations",
+    "find_references",
+    "find_throw_sites",
+    "get_diagnostics",
+    "get_extension_methods",
+    "get_file_overview",
+    "get_instantiation_options",
+    "get_method_source",
+    "get_operators",
+    "get_overloads",
+    "get_symbol_context",
+    "get_type_hierarchy",
+    "get_type_overview",
+    "go_to_definition",
+    "inspect_external_assembly",
+    "resolve_stack_trace"
+  ],
+  "hintProviders": [
+    "get_call_graph"
+  ]
+}
