@@ -20,6 +20,9 @@
 		<!-- .NET Core projects will otherwise generate conflicting assembly info -->
 		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
 		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<!-- Prevent generation of runtime config dev file. This should be the default behavior,
+		but the 18.12 buildings tools still generate it, which might be a bug? -->
+		<GenerateRuntimeConfigDevFile>false</GenerateRuntimeConfigDevFile>
 	</PropertyGroup>
 
 	<PropertyGroup>
