@@ -1,4 +1,4 @@
-Set-StrictMode -Version latest
+﻿Set-StrictMode -Version latest
 $ErrorActionPreference = "Stop"
 [String]$ScriptDir = Split-Path $script:MyInvocation.MyCommand.Path
 

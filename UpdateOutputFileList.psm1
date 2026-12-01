@@ -1,4 +1,4 @@
-Set-StrictMode -Version latest
+﻿Set-StrictMode -Version latest
 $ErrorActionPreference = "Stop"
 [String]$ScriptDir = Split-Path $script:MyInvocation.MyCommand.Path
 Import-Module "$ScriptDir\Helper.psm1"
@@ -43,7 +43,11 @@ function UpdateOutputFileList
 					$OutputFilesListPath = "$OutputFilesListBasePath\$($Project.Name)\$($Configuration.Name)\$($Target.Name).files.txt"
 					Write-Host "=> $OutputFilesListPath"
 					Push-Location "$TargetDirectoryPath"
-					Get-ChildItem -Recurse -Force -Attributes !Directory | Resolve-Path -Relative | Out-File -Encoding utf8 "$OutputFilesListPath"
+					$RelativePaths = @(Get-ChildItem -Recurse -Force -Attributes !Directory | Resolve-Path -Relative)
+					# The index is versioned, so it is written as UTF-8 without BOM and with LF like all text files (.editorconfig).
+					# Out-File would write a BOM in Windows PowerShell 5.1 (but not in PowerShell 7) and CRLF line endings.
+					$Content = ($RelativePaths | ForEach-Object { "$_`n" }) -join ''
+					[System.IO.File]::WriteAllText($OutputFilesListPath, $Content, (New-Object System.Text.UTF8Encoding($false)))
 					Pop-Location
 				}
 			}
