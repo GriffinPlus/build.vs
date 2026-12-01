@@ -182,7 +182,7 @@ else
 $global:MsbuildDirectoryPath = $env:MSBUILD_PATH
 $global:MsbuildPath = "$global:MsbuildDirectoryPath\msbuild.exe"
 
-# push msbuild binary directory to PATH variable to ensure that nuget.exe finds the correct one
+# push msbuild binary directory to PATH variable to ensure that tools finds the correct one
 $env:PATH = "$global:MsbuildDirectoryPath;$env:PATH"
 
 # ---------------------------------------------------------------------------------------------------------------------
