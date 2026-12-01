@@ -18,7 +18,9 @@ function RestoreNuGet
 	Try
 	{
 		Write-Host -Foreground "Green" "Restoring NuGet packages..."
-		EnvRunExec ( "$MsbuildPath", "-t:restore", "$SolutionPath" )
+		# RestorePackagesConfig: msbuild only restores PackageReference projects by default, but native C++ projects
+		# cannot use PackageReference and still depend on packages.config.
+		EnvRunExec ( "$MsbuildPath", "-t:restore", "-p:RestorePackagesConfig=true", "$SolutionPath" )
 		New-Item "$global:NugetCachePath" -ItemType Directory -ErrorAction Ignore
 		echo $null >> "$global:NugetCachePath\.nuget_package_cache"
 	}
