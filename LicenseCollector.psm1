@@ -9,8 +9,8 @@ Import-Module "$ScriptDir\Helper.psm1"
 
 # Properties
 [string] $ToolName = "LicenseCollector"
-[string] $ToolDownloadUrl = "https://github.com/GriffinPlus/LicenseCollector/releases/download/v2.0.0/LicenseCollector-portable-v2.0.0.zip"
-[string] $ToolVersionHash = "3C1281060FC1281E72645A790BDE771A0B51111110DAE476544EE220E9E3773F"
+[string] $ToolDownloadUrl = "https://github.com/GriffinPlus/LicenseCollector/releases/download/v7.2.0/LicenseCollector-portable-v7.2.0.zip"
+[string] $ToolVersionHash = "4efd693e0c88345d42c6d3cdcde62c5a2353c18869ec3cc4e0263847d40a41c3"
 
 #-------------------------------------------------------------------------------------------------------------------------------------
 
