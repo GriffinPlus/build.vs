@@ -9,8 +9,8 @@ Import-Module "$ScriptDir\Helper.psm1"
 
 # Properties
 [string] $ToolName = "PreBuildWizard"
-[string] $ToolDownloadUrl = "https://github.com/GriffinPlus/PreBuildWizard/releases/download/v3.0.2/PreBuildWizard-portable-v3.0.2.zip"
-[string] $ToolVersionHash = "3E97629175F04D1936DCC67834BBEECFBAA23EA6F0DF40FD5F02BA84387E9108"
+[string] $ToolDownloadUrl = "https://github.com/GriffinPlus/PreBuildWizard/releases/download/v3.2.1/PreBuildWizard-portable-v3.2.1.zip"
+[string] $ToolVersionHash = "871AFACD7C05EEBE2A451E9939C32D2309D305E41B09238B2C69AC48E5861160"
 
 #-------------------------------------------------------------------------------------------------------------------------------------
 
